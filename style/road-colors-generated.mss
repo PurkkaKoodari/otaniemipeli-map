@@ -4,14 +4,17 @@
 /*                                                                    */
 /* scripts/generate_road_colours.py > style/road-colors-generated.mss */
 /*                                                                    */
-@motorway-casing: #dc2a67;
-@trunk-casing: #c84e2f;
-@primary-casing: #a06b00;
-@secondary-casing: #707d05;
-@motorway-fill: #e892a2;
-@trunk-fill: #f9b29c;
-@primary-fill: #fcd6a4;
-@secondary-fill: #f7fabf;
+
+@all-roads-fill2: #5d9241;
+
+@motorway-casing: @all-roads-fill2; // #dc2a67;
+@trunk-casing: @all-roads-fill2; // #c84e2f;
+@primary-casing: @all-roads-fill2; // #a06b00;
+@secondary-casing: @all-roads-fill2; // #707d05;
+@motorway-fill: @all-roads-fill2; // #e892a2;
+@trunk-fill: @all-roads-fill2; // #f9b29c;
+@primary-fill: @all-roads-fill2; // #fcd6a4;
+@secondary-fill: @all-roads-fill2; // #f7fabf;
 @motorway-low-zoom: #e66e89;
 @trunk-low-zoom: #f6967a;
 @primary-low-zoom: #f4c37d;

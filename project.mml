@@ -129,18 +129,19 @@ Layer:
             FROM planet_osm_polygon
             WHERE (landuse IS NOT NULL
               OR leisure IS NOT NULL
-              OR aeroway IN ('apron', 'aerodrome')
+              --OR aeroway IN ('apron', 'aerodrome')
               OR (tags->'golf') IS NOT NULL
-              OR amenity IN ('parking', 'bicycle_parking', 'motorcycle_parking', 'taxi', 'university', 'college', 'school', 'hospital', 'kindergarten',
-                             'grave_yard', 'place_of_worship', 'prison', 'clinic', 'ferry_terminal', 'marketplace', 'community_centre', 'social_facility',
-                             'arts_centre', 'parking_space', 'bus_station', 'fire_station', 'police')
-              OR man_made IN ('works', 'wastewater_plant','water_works')
+              --OR amenity IN ('parking', 'bicycle_parking', 'motorcycle_parking', 'taxi', 'university', 'college', 'school', 'hospital', 'kindergarten',
+              --               'grave_yard', 'place_of_worship', 'prison', 'clinic', 'ferry_terminal', 'marketplace', 'community_centre', 'social_facility',
+              --               'arts_centre', 'parking_space', 'bus_station', 'fire_station', 'police')
+              --OR man_made IN ('works', 'wastewater_plant','water_works')
               OR "natural" IN ('beach', 'shoal', 'heath', 'mud', 'wetland', 'grassland', 'wood', 'sand', 'scree', 'shingle', 'bare_rock', 'scrub')
-              OR power IN ('plant', 'substation', 'generator')
-              OR shop IN ('mall')
-              OR tourism IN ('camp_site', 'caravan_site', 'picnic_site')
-              OR highway IN ('services', 'rest_area')
-              OR railway = 'station')
+              --OR power IN ('plant', 'substation', 'generator')
+              --OR shop IN ('mall')
+              --OR tourism IN ('camp_site', 'caravan_site', 'picnic_site')
+              --OR highway IN ('services', 'rest_area')
+              --OR railway = 'station'
+              )
               AND way_area > 1*!pixel_width!::real*!pixel_height!::real
           ) AS landcover
           ORDER BY way_area DESC, feature
@@ -209,7 +210,7 @@ Layer:
               THEN 'yes' ELSE 'no' END AS int_tunnel,
             'no' AS bridge
           FROM planet_osm_line
-          WHERE waterway IN ('river', 'canal', 'stream', 'drain', 'ditch')
+          WHERE waterway IN ('river', 'canal', 'stream', 'ditch') -- , 'drain'
             AND (bridge IS NULL OR bridge NOT IN ('yes', 'aqueduct'))
           ORDER BY COALESCE(layer,0)
         ) AS water_lines
@@ -260,9 +261,17 @@ Layer:
     <<: *extents
     Datasource:
       <<: *osm2pgsql
+      # to convert bbox in psql shell:
+      #   SELECT ST_AsText(ST_Transform(ST_SetSRID(ST_MakePoint( LNG HERE, LAT HERE ), 4326), 3857));
+      #
+      # table: |-
+      #   (SELECT
+      #       ST_Intersection(p.way, ST_MakeEnvelope(2761573.852582845, 8440215.66215398, 2765634.787606984, 8443119.79222385, 3857)) AS way
+      #     FROM water_polygons p
+      #   ) AS ocean
       table: |-
         (SELECT
-            ST_Intersection(p.way, ST_MakeEnvelope(2761573.852582845, 8440215.66215398, 2765634.787606984, 8443119.79222385, 3857)) AS way
+            ST_Intersection(p.way, ST_MakeEnvelope(2772925.212378526, 8434434.328896021, 2780588.0008467715, 8440310.358553927, 3857)) AS way
           FROM water_polygons p
         ) AS ocean
     properties:
@@ -513,7 +522,7 @@ Layer:
                 z_order
               FROM planet_osm_line
               WHERE (tunnel = 'yes' OR tunnel = 'building_passage' OR covered = 'yes')
-                AND (railway NOT IN ('platform') AND railway IS NOT NULL) -- end of rail select
+                AND (railway NOT IN ('platform') AND (railway IS NOT NULL AND railway <> 'tram')) -- end of rail select
             ) AS features
           ORDER BY
             layernotnull,
@@ -584,6 +593,7 @@ Layer:
         ) AS line_barriers
     properties:
       minzoom: 15
+      status: 0
   - id: cliffs
     geometry: linestring
     <<: *extents
@@ -668,9 +678,9 @@ Layer:
                               THEN railway END))
             ) AS feature
           FROM planet_osm_polygon
-          WHERE (highway IN ('pedestrian', 'footway', 'service', 'platform')
+          WHERE (highway IN ('pedestrian', 'footway', 'service') -- , 'platform')
                 AND (highway NOT IN ('footway', 'steps') OR highway IS NULL OR tags->'indoor' NOT IN ('yes') OR (tags->'indoor') IS NULL))
-            OR (railway IN ('platform')
+            OR (FALSE AND railway IN ('platform')
                 AND (tags->'location' NOT IN ('underground') OR (tags->'location') IS NULL)
                 AND (tunnel NOT IN ('yes', 'building_passage') OR tunnel IS NULL)
                 AND (tags->'subway' NOT IN ('yes') OR (tags->'subway') IS NULL))
@@ -732,6 +742,8 @@ Layer:
                 AND (covered IS NULL OR NOT covered = 'yes')
                 AND (bridge IS NULL OR NOT bridge IN ('yes', 'boardwalk', 'cantilever', 'covered', 'low_water_crossing', 'movable', 'trestle', 'viaduct'))
                 AND (highway NOT IN ('footway', 'steps') OR highway IS NULL OR tags->'indoor' NOT IN ('yes') OR (tags->'indoor') IS NULL)
+                AND (tags->'footway' IS NULL OR tags->'footway' NOT IN ('sidewalk'))
+                AND highway NOT IN ('steps')
                 AND highway IS NOT NULL -- end of road select
             UNION ALL
             SELECT
@@ -759,7 +771,7 @@ Layer:
                 AND (bridge IS NULL OR NOT bridge IN ('yes', 'boardwalk', 'cantilever', 'covered', 'low_water_crossing', 'movable', 'trestle', 'viaduct'))
                 AND (railway NOT IN ('platform') OR (tags->'location' NOT IN ('underground')) OR (tags->'location') IS NULL)
                 AND (tags->'subway' NOT IN ('yes') OR (tags->'subway') IS NULL)
-                AND railway IS NOT NULL -- end of rail select
+                AND (railway IS NOT NULL AND railway <> 'tram') -- end of rail select
             ) AS features
           ORDER BY
             layernotnull,
@@ -797,9 +809,9 @@ Layer:
               ELSE NULL
             END AS int_surface
           FROM planet_osm_polygon
-          WHERE (highway IN ('pedestrian', 'footway', 'service', 'living_street', 'platform', 'services')
+          WHERE (highway IN ('pedestrian', 'footway', 'service', 'living_street', 'services') -- , 'platform'
                 AND (highway NOT IN ('footway', 'steps') OR highway IS NULL OR tags->'indoor' NOT IN ('yes') OR (tags->'indoor') IS NULL))
-            OR (railway IN ('platform')
+            OR (FALSE AND railway IN ('platform')
                 AND (tags->'location' NOT IN ('underground') OR (tags->'location') IS NULL)
                 AND (tunnel NOT IN ('yes', 'building_passage') OR tunnel IS NULL)
                 AND (tags->'subway' NOT IN ('yes') OR (tags->'subway') IS NULL))
@@ -984,7 +996,7 @@ Layer:
                 z_order
               FROM planet_osm_line
               WHERE bridge IN ('yes', 'boardwalk', 'cantilever', 'covered', 'low_water_crossing', 'movable', 'trestle', 'viaduct')
-                AND railway IS NOT NULL -- end of rail select
+                AND (railway IS NOT NULL AND railway <> 'tram') -- end of rail select
             ) AS features
           ORDER BY
             layernotnull,
@@ -1062,6 +1074,7 @@ Layer:
         AS entrances
     properties:
       minzoom: 18
+      status: 0
   - id: aeroways
     geometry: linestring
     <<: *extents
@@ -1257,6 +1270,7 @@ Layer:
     properties:
       cache-features: true
       minzoom: 16
+      status: 0
   - id: country-names
     geometry: point
     <<: *extents
@@ -1934,7 +1948,7 @@ Layer:
         ) AS roads_area_text_name
     properties:
       minzoom: 15
-      status: 0
+      status: 1
   - id: roads-text-name
     geometry: linestring
     <<: *extents
@@ -1948,12 +1962,13 @@ Layer:
             construction,
             name,
             CASE
+              WHEN TRUE THEN NULL
               WHEN oneway IN ('yes', '-1') THEN oneway
               WHEN junction IN ('roundabout') AND (oneway IS NULL OR NOT oneway IN ('no', 'reversible')) THEN 'yes'
             END AS oneway
           FROM planet_osm_line l
           WHERE highway IN ('motorway', 'motorway_link', 'trunk', 'trunk_link', 'primary', 'primary_link', 'secondary', 'secondary_link', 'tertiary',
-                            'tertiary_link', 'residential', 'unclassified', 'road', 'service', 'pedestrian', 'raceway', 'living_street', 'construction')
+                            'tertiary_link', 'residential', 'unclassified', 'road', 'service', 'raceway', 'living_street', 'construction') -- , 'pedestrian'
             AND (name IS NOT NULL
               OR oneway IN ('yes', '-1')
               OR junction IN ('roundabout'))
@@ -1967,7 +1982,7 @@ Layer:
     properties:
       cache-features: true
       minzoom: 13
-      status: 0
+      status: 1
   - id: paths-text-name
     geometry: linestring
     <<: *extents

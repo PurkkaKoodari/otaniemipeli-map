@@ -1,41 +1,45 @@
 /* For the main linear features, such as roads and railways. */
 
-@tertiary-fill: #ffffff;
-@residential-fill: #ffffff;
+@all-roads-fill: #5d9241;
+
+@road-text-fill: white;
+
+@tertiary-fill: @all-roads-fill; // #ffffff;
+@residential-fill: @all-roads-fill; // #ffffff;
 @service-fill: @residential-fill;
-@living-street-fill: #ededed;
-@pedestrian-fill: #dddde8;
-@raceway-fill: #ffc0cb;
+@living-street-fill: @all-roads-fill; // #ededed;
+@pedestrian-fill: @all-roads-fill; // #dddde8;
+@raceway-fill: @all-roads-fill; // #ffc0cb;
 @road-fill: #ddd;
-@footway-fill: salmon;
-@footway-fill-noaccess: #bbbbbb;
+@footway-fill: @all-roads-fill; // salmon;
+@footway-fill-noaccess: @all-roads-fill; // #bbbbbb;
 @steps-fill: @footway-fill;
-@steps-fill-noaccess: #bbbbbb;
-@cycleway-fill: blue;
-@cycleway-fill-noaccess: #9999ff;
+@steps-fill-noaccess: @all-roads-fill; // #bbbbbb;
+@cycleway-fill: @all-roads-fill; // blue;
+@cycleway-fill-noaccess: @all-roads-fill; // #9999ff;
 @bridleway-fill: green;
 @bridleway-fill-noaccess: #aaddaa;
-@track-fill: #996600;
-@track-fill-noaccess: #e2c5bb;
-@platform-fill: #bbbbbb;
-@aeroway-fill: #bbc;
+@track-fill: @all-roads-fill; // #996600;
+@track-fill-noaccess: @all-roads-fill; // #e2c5bb;
+@platform-fill: @all-roads-fill; // #bbbbbb;
+@aeroway-fill: @all-roads-fill; // #bbc;
 @runway-fill: @aeroway-fill;
 @taxiway-fill: @aeroway-fill;
 @helipad-fill: @aeroway-fill;
-@access-marking: #eaeaea;
-@access-marking-primary: #f0f0f0;
-@access-marking-secondary: #e4e4e4;
-@access-marking-white-unpaved: #e0e0e0;
-@access-marking-road: #f0f0f0;
-@access-marking-living-street: #d4d4d4;
+@access-marking: @all-roads-fill; // #eaeaea;
+@access-marking-primary: @all-roads-fill; // #f0f0f0;
+@access-marking-secondary: @all-roads-fill; // #e4e4e4;
+@access-marking-white-unpaved: @all-roads-fill; // #e0e0e0;
+@access-marking-road: @all-roads-fill; // #f0f0f0;
+@access-marking-living-street: @all-roads-fill; // #d4d4d4;
 
-@default-casing: white;
-@tertiary-casing: #8f8f8f;
-@residential-casing: #bbb;
+@default-casing: @all-roads-fill;
+@tertiary-casing: @all-roads-fill;
+@residential-casing: @all-roads-fill;
 @road-casing: @residential-casing;
 @service-casing: @residential-casing;
 @living-street-casing: @residential-casing;
-@pedestrian-casing: #999;
+@pedestrian-casing: @all-roads-fill;
 @path-casing: @default-casing;
 @footway-casing: @default-casing;
 @steps-casing: @default-casing;
@@ -47,8 +51,8 @@
 
 @unimportant-road: @residential-casing;
 
-@minor-construction: #aaa;
-@service-construction: #aaa;
+@minor-construction: @all-roads-fill; // #aaa;
+@service-construction: @all-roads-fill; // #aaa;
 
 @destination-marking: #c2e0ff;
 @private-marking: #efa9a9;
@@ -357,9 +361,9 @@
           line-join: round;
           line-cap: round;
         }
-        #tunnels {
+        /* #tunnels {
           line-dasharray: 4,2;
-        }
+        } */
         #bridges {
           line-join: round;
           [zoom >= 13] { line-color: @bridge-casing; }
@@ -391,9 +395,9 @@
           line-join: round;
           line-cap: round;
         }
-        #tunnels {
+        /* #tunnels {
           line-dasharray: 4,2;
-        }
+        } */
         #bridges {
           line-join: round;
           [zoom >= 13] { line-color: @bridge-casing; }
@@ -425,9 +429,9 @@
           line-join: round;
           line-cap: round;
         }
-        #tunnels {
+        /* #tunnels {
           line-dasharray: 4,2;
-        }
+        } */
         #bridges {
           line-join: round;
           [zoom >= 13] { line-color: @bridge-casing; }
@@ -461,9 +465,9 @@
           line-join: round;
           line-cap: round;
         }
-        #tunnels {
+        /* #tunnels {
           line-dasharray: 4,2;
-        }
+        } */
         #bridges {
           [zoom >= 13] {
             line-color: @bridge-casing;
@@ -496,9 +500,9 @@
           line-join: round;
           line-cap: round;
         }
-        #tunnels {
+        /* #tunnels {
           line-dasharray: 4,2;
-        }
+        } */
         #bridges {
           [zoom >= 14] {
             line-color: @bridge-casing;
@@ -523,9 +527,9 @@
           line-join: round;
           line-cap: round;
         }
-        #tunnels {
+        /* #tunnels {
           line-dasharray: 4,2;
-        }
+        } */
         #bridges {
           [zoom >= 14] {
             line-color: @bridge-casing;
@@ -547,9 +551,9 @@
           line-join: round;
           line-cap: round;
         }
-        #tunnels {
+        /* #tunnels {
           line-dasharray: 4,2;
-        }
+        } */
         #bridges {
           line-color: @bridge-casing;
           line-join: round;
@@ -580,9 +584,9 @@
           line-join: round;
           line-cap: round;
         }
-        #tunnels {
+        /* #tunnels {
           line-dasharray: 4,2;
-        }
+        } */
         #bridges {
           line-color: @bridge-casing;
           line-join: round;
@@ -603,9 +607,9 @@
           line-join: round;
           line-cap: round;
         }
-        #tunnels {
+        /* #tunnels {
           line-dasharray: 4,2;
-        }
+        } */
         #bridges {
           line-color: @bridge-casing;
           line-join: round;
@@ -630,9 +634,9 @@
           line-cap: round;
           line-join: round;
         }
-        #tunnels {
+        /* #tunnels {
           line-dasharray: 4,2;
-        }
+        } */
         #bridges {
           [zoom >= 14] {
             line-color: @bridge-casing;
@@ -658,7 +662,7 @@
           line-width: @steps-width-z14 + 2 * (@paths-background-width + @paths-tunnel-casing-width);
           [zoom >= 15] { line-width: @steps-width-z15 + 2 * (@paths-background-width + @paths-tunnel-casing-width); }
           line-color: @tunnel-casing;
-          line-dasharray: 4,2;
+          // line-dasharray: 4,2;
         }
       }
     }
@@ -679,7 +683,7 @@
           line-width: @bridleway-width-z13 + 2 * (@paths-background-width + @paths-tunnel-casing-width);
           [zoom >= 15] { line-width: @bridleway-width-z15 + 2 * (@paths-background-width + @paths-tunnel-casing-width); }
           line-color: @tunnel-casing;
-          line-dasharray: 4,2;
+          // line-dasharray: 4,2;
         }
       }
     }
@@ -707,7 +711,7 @@
           [zoom >= 18] { line-width: @footway-width-z18 + 2 * (@paths-background-width + @paths-tunnel-casing-width); }
           [zoom >= 19] { line-width: @footway-width-z19 + 2 * (@paths-background-width + @paths-tunnel-casing-width); }
           line-color: @tunnel-casing;
-          line-dasharray: 4,2;
+          // line-dasharray: 4,2;
         }
       }
     }
@@ -734,7 +738,7 @@
           [zoom >= 18] { line-width: @cycleway-width-z18 + 2 * (@paths-background-width + @paths-tunnel-casing-width); }
           [zoom >= 19] { line-width: @cycleway-width-z19 + 2 * (@paths-background-width + @paths-tunnel-casing-width); }
           line-color: @tunnel-casing;
-          line-dasharray: 4,2;
+          // line-dasharray: 4,2;
         }
       }
     }
@@ -768,7 +772,7 @@
         [zoom >= 13][int_access != 'no'],
         [zoom >= 15] {
           line-color: @tunnel-casing;
-          line-dasharray: 4,2;
+          // line-dasharray: 4,2;
           line-width: @track-width-z13 + 2 * (@paths-background-width + @paths-tunnel-casing-width);
           [tracktype = 'grade1'] {
             line-width: @track-grade1-width-z13 + 2 * (@paths-background-width + @paths-tunnel-casing-width);
@@ -1190,17 +1194,17 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
         [construction = 'tertiary_link'] { line-color: @minor-construction; }
         line-width: 2;
         b/line-width: 2;
-        b/line-dasharray: 4,2;
+        // b/line-dasharray: 4,2;
         b/line-color: white;
         [zoom >= 13] {
           line-width: 4;
           b/line-width: 3.5;
-          b/line-dasharray: 6,4;
+          // b/line-dasharray: 6,4;
         }
         [zoom >= 16] {
           line-width: 8;
           b/line-width: 7;
-          b/line-dasharray: 8,6;
+          // b/line-dasharray: 8,6;
           [construction = 'secondary_link'] {
             line-width: @secondary-link-width-z15;
             b/line-width: @secondary-link-width-z15 - 2 * @casing-width-z15;
@@ -1223,7 +1227,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
         b/line-color: white;
         line-width: @residential-width-z14;
         b/line-width: @residential-width-z14 - 2 * @casing-width-z13;
-        b/line-dasharray: 6,4;
+        // b/line-dasharray: 6,4;
         [zoom >= 15] {
           line-width: @residential-width-z15;
           b/line-width: @residential-width-z15 - 2 * @casing-width-z15;
@@ -1231,7 +1235,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
         [zoom >= 16] {
           line-width: @residential-width-z16;
           b/line-width: @residential-width-z16 - 2 * @casing-width-z16;
-          b/line-dasharray: 8,6;
+          // b/line-dasharray: 8,6;
         }
         [zoom >= 17] {
           line-width: 8;
@@ -1243,7 +1247,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
         b/line-color: @living-street-fill;
         line-width: @living-street-width-z14;
         b/line-width: @living-street-width-z14 - 2 * @casing-width-z13;
-        b/line-dasharray: 6,4;
+        // b/line-dasharray: 6,4;
         [zoom >= 15] {
           line-width: @living-street-width-z15;
           b/line-width: @living-street-width-z15 - 2 * @casing-width-z15;
@@ -1251,7 +1255,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
         [zoom >= 16] {
           line-width: @living-street-width-z16;
           b/line-width: @living-street-width-z16 - 2 * @casing-width-z16;
-          b/line-dasharray: 8,6;
+          // b/line-dasharray: 8,6;
         }
         [zoom >= 17] {
           line-width: 8;
@@ -1263,7 +1267,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
         b/line-color: @pedestrian-fill;
         line-width: @pedestrian-width-z14;
         b/line-width: @pedestrian-width-z14 - 2 * @casing-width-z13;
-        b/line-dasharray: 6,4;
+        // b/line-dasharray: 6,4;
         [zoom >= 15] {
           line-width: @pedestrian-width-z15;
           b/line-width: @pedestrian-width-z15 - 2 * @casing-width-z15;
@@ -1271,7 +1275,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
         [zoom >= 16] {
           line-width: @pedestrian-width-z16;
           b/line-width: @pedestrian-width-z16 - 2 * @casing-width-z16;
-          b/line-dasharray: 8,6;
+          // b/line-dasharray: 8,6;
         }
         [zoom >= 17] {
           line-width: 8;
@@ -1284,14 +1288,14 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
         [zoom >= 17][service = 'INT-minor'] {
           line-color: @minor-construction;
           b/line-color: white;
-          b/line-dasharray: 6,4;
+          // b/line-dasharray: 6,4;
           [service = 'INT-normal'] {
             line-width: @service-width-z14;
             b/line-width: @service-width-z14;
             [zoom >= 16] {
               line-width: @service-width-z16;
               b/line-width: @service-width-z16 - 2 * @casing-width-z16;
-              b/line-dasharray: 8,6;
+              // b/line-dasharray: 8,6;
             }
             [zoom >= 17] {
               line-width: @service-width-z17;
@@ -1305,7 +1309,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
           [service = 'INT-minor'] {
             line-width: @minor-service-width-z17;
             b/line-width: @minor-service-width-z17 - 2 * @casing-width-z17;
-            b/line-dasharray: 8,6;
+            // b/line-dasharray: 8,6;
             [zoom >= 18] {
               line-width: @minor-service-width-z18;
               b/line-width: @minor-service-width-z18 - 2 * @casing-width-z18;
@@ -1324,11 +1328,11 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
         b/line-color: @road-fill;
         line-width: @road-width-z14;
         b/line-width: @road-width-z14;
-        b/line-dasharray: 6,4;
+        // b/line-dasharray: 6,4;
         [zoom >= 16] {
           line-width: @road-width-z16;
           b/line-width: @road-width-z16 - 2 * @casing-width-z16;
-          b/line-dasharray: 8,6;
+          // b/line-dasharray: 8,6;
         }
         [zoom >= 17] {
           line-width: @road-width-z17;
@@ -1350,7 +1354,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
         line-opacity: 0.4;
         b/line-width: 1.2;
         b/line-color: @minor-construction;
-        b/line-dasharray: 2,6;
+        // b/line-dasharray: 2,6;
       }
     }
 
@@ -2225,7 +2229,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
       [zoom >= 16] {
         line-join: round;
         line-width: 6;
-        line-color: grey;
+        line-color: @all-roads-fill; // grey;
         line-cap: round;
         b/line-width: 4;
         b/line-color: @platform-fill;
@@ -2238,7 +2242,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
       [zoom >= 16] {
         line-join: round;
         line-width: 6;
-        line-color: grey;
+        line-color: @all-roads-fill; // grey;
         line-cap: round;
         /* b/line-pattern-width: 4;
         b/line-pattern-type: repeat;
@@ -2261,7 +2265,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
         }
         line/line-color: @steps-fill;
         [int_access = 'no'] { line/line-color: @steps-fill-noaccess; }
-        line/line-dasharray: 2,1;
+        // line/line-dasharray: 2,1;
         line/line-width: @steps-width-z14;
         [zoom >= 15] { line/line-width:  @steps-width-z15; }
       }
@@ -2279,7 +2283,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
         }
         line/line-color: @bridleway-fill;
         [int_access = 'no'] { line/line-color: @bridleway-fill-noaccess; }
-        line/line-dasharray: 4,2;
+        // line/line-dasharray: 4,2;
         line/line-width: @bridleway-width-z13;
         [zoom >= 15] { line/line-width: @bridleway-width-z15; }
         #tunnels {
@@ -2311,19 +2315,19 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
         }
         line/line-color: @footway-fill;
         [int_access = 'no'] { line/line-color: @footway-fill-noaccess; }
-        line/line-dasharray: 1,3;
+        // line/line-dasharray: 1,3;
         line/line-join: round;
         line/line-cap: round;
         line/line-width: @footway-width-z14;
         [zoom >= 15][int_surface = 'paved'] {
-          line/line-dasharray: 2,3.5;
+          // line/line-dasharray: 2,3.5;
           line/line-width: @footway-width-z15;
           [zoom >= 16] {
-            line/line-dasharray: 3,3.5;
+            // line/line-dasharray: 3,3.5;
             line/line-width: @footway-width-z16;
           }
           [zoom >= 17] {
-            line/line-dasharray: 3,3;
+            // line/line-dasharray: 3,3;
           }
           [zoom >= 18] {
             line/line-width: @footway-width-z18;
@@ -2335,12 +2339,12 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
         [zoom >= 15][int_surface = null] {
           line/line-color: @footway-fill;
           [int_access = 'no'] { line/line-color: @footway-fill-noaccess; }
-          line/line-dasharray: 1,3,2,4;
+          // line/line-dasharray: 1,3,2,4;
           line/line-join: round;
           line/line-cap: round;
           line/line-width: @footway-width-z15;
           [zoom >= 16] {
-            line/line-dasharray: 1,4,2,3;
+            // line/line-dasharray: 1,4,2,3;
             line/line-width: @footway-width-z16;
           }
           [zoom >= 18] {
@@ -2353,7 +2357,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
         [zoom >= 15][int_surface = 'unpaved'] {
           line/line-color: @footway-fill;
           [int_access = 'no'] { line/line-color: @footway-fill-noaccess; }
-          line/line-dasharray: 1,4;
+          // line/line-dasharray: 1,4;
           line/line-join: round;
           line/line-cap: round;
           line/line-width: @footway-width-z15;
@@ -2391,19 +2395,19 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
         }
         line/line-color: @cycleway-fill;
         [int_access = 'no'] { line/line-color: @cycleway-fill-noaccess; }
-        line/line-dasharray: 1,3;
+        // line/line-dasharray: 1,3;
         line/line-join: round;
         line/line-cap: round;
         line/line-width: @cycleway-width-z13;
         [zoom >= 15][int_surface = 'paved'] {
-          line/line-dasharray: 2,3.5;
+          // line/line-dasharray: 2,3.5;
           line/line-width: @cycleway-width-z15;
           [zoom >= 16] {
-            line/line-dasharray: 3,3.5;
+            // line/line-dasharray: 3,3.5;
             line/line-width: @cycleway-width-z16;
           }
           [zoom >= 17] {
-            line/line-dasharray: 3,3;
+            // line/line-dasharray: 3,3;
           }
           [zoom >= 18] {
             line/line-width: @cycleway-width-z18;
@@ -2415,12 +2419,12 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
         [zoom >= 15][int_surface = null] {
           line/line-color: @cycleway-fill;
           [int_access = 'no'] { line/line-color: @cycleway-fill-noaccess; }
-          line/line-dasharray: 1,3,2,4;
+          // line/line-dasharray: 1,3,2,4;
           line/line-join: round;
           line/line-cap: round;
           line/line-width: @cycleway-width-z15;
           [zoom >= 16] {
-            line/line-dasharray: 1,4,2,3;
+            // line/line-dasharray: 1,4,2,3;
             line/line-width: @cycleway-width-z16;
           }
           [zoom >= 18] {
@@ -2433,7 +2437,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
         [zoom >= 15][int_surface = 'unpaved'] {
           line/line-color: @cycleway-fill;
           [int_access = 'no'] { line/line-color: @cycleway-fill-noaccess; }
-          line/line-dasharray: 1,4;
+          // line/line-dasharray: 1,4;
           line/line-join: round;
           line/line-cap: round;
           line/line-width:  @cycleway-width-z15;
@@ -2472,7 +2476,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
         /* Set the properties of the brown inside */
         line/line-color: @track-fill;
         [int_access = 'no'] { line/line-color: @track-fill-noaccess; }
-        line/line-dasharray: 5,4,2,4;
+        // line/line-dasharray: 5,4,2,4;
         line/line-cap: round;
         line/line-join: round;
         line/line-opacity: 0.8;
@@ -2481,37 +2485,37 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
         line/line-width: @track-width-z13;
 
         [tracktype = 'grade1'] {
-          line/line-dasharray: 100,0;
+          // line/line-dasharray: 100,0;
         }
         [tracktype = 'grade2'] {
-          line/line-dasharray: 8.8,3.2;
+          // line/line-dasharray: 8.8,3.2;
         }
         [tracktype = 'grade3'] {
-          line/line-dasharray: 5.6,4.0;
+          // line/line-dasharray: 5.6,4.0;
         }
         [tracktype = 'grade4'] {
-          line/line-dasharray: 3.2,4.8;
+          // line/line-dasharray: 3.2,4.8;
         }
         [tracktype = 'grade5'] {
-          line/line-dasharray: 1.6,6.4;
+          // line/line-dasharray: 1.6,6.4;
         }
 
         [zoom >= 15] {
           line/line-width: @track-width-z15;
           [tracktype = 'grade1'] {
-            line/line-dasharray: 100,0;
+            // line/line-dasharray: 100,0;
           }
           [tracktype = 'grade2'] {
-            line/line-dasharray: 11,4;
+            // line/line-dasharray: 11,4;
           }
           [tracktype = 'grade3'] {
-            line/line-dasharray: 7,5;
+            // line/line-dasharray: 7,5;
           }
           [tracktype = 'grade4'] {
-            line/line-dasharray: 4,6;
+            // line/line-dasharray: 4,6;
           }
           [tracktype = 'grade5'] {
-            line/line-dasharray: 2,8;
+            // line/line-dasharray: 2,8;
           }
         }
       }
@@ -3241,7 +3245,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
 
   [feature = 'highway_service'] {
     [zoom >= 14] {
-      polygon-fill: #fff;
+      //polygon-fill: #fff;
       [int_surface = 'unpaved'] {
         /* polygon-pattern-file: url('symbols/unpaved/unpaved_residential-fill.svg');
         polygon-pattern-alignment: global; */
@@ -3263,7 +3267,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
   [feature = 'highway_platform'],
   [feature = 'railway_platform'] {
     [zoom >= 16] {
-      polygon-fill: @platform-fill;
+      // polygon-fill: @platform-fill;
       [int_surface = 'unpaved'] {
         /* polygon-pattern-file: url('symbols/unpaved/unpaved_platform-fill.svg');
         polygon-pattern-alignment: global; */
@@ -3328,7 +3332,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
     [zoom >= 15] {
       text-name: "[name]";
       text-size: 10;
-      text-fill: black;
+      text-fill: @road-text-fill;
       text-face-name: @book-fonts;
       text-halo-radius: @standard-halo-radius;
       text-halo-fill: @standard-halo-fill;
@@ -3355,7 +3359,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
       text-size: 10;
       text-wrap-width: 30; // 3 em
       text-line-spacing: -1.2; // -0.15 em
-      text-fill: black;
+      text-fill: @road-text-fill;
       text-face-name: @book-fonts;
       text-halo-radius: @standard-halo-radius;
       text-halo-fill: @standard-halo-fill;
@@ -3749,7 +3753,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
     [zoom >= 15] {
       text-name: "[refs]";
       text-size: 10;
-      text-fill: #333;
+      text-fill: @road-text-fill;
       text-spacing: 750;
       text-clip: false;
       text-placement: line;
@@ -3775,7 +3779,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
         text-size: 11;
       }
 
-      text-fill: #000;
+      text-fill: @road-text-fill;
       text-face-name: @oblique-fonts;
       text-placement: line;
       text-repeat-distance: @major-highway-text-repeat-distance;
@@ -3802,7 +3806,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
       }
 
       text-clip: false;
-      text-fill: #222;
+      text-fill: @road-text-fill;
       text-face-name: @oblique-fonts;
       text-halo-radius: @standard-halo-radius;
       text-halo-fill: @standard-halo-fill;
@@ -3825,7 +3829,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
     [zoom >= 13] {
       text-name: "[name]";
       text-size: 8;
-      text-fill: black;
+      text-fill: @road-text-fill;
       text-spacing: 300;
       text-clip: false;
       text-placement: line;
@@ -3856,7 +3860,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
     [zoom >= 13] {
       text-name: "[name]";
       text-size: 8;
-      text-fill: black;
+      text-fill: @road-text-fill;
       text-spacing: 300;
       text-clip: false;
       text-placement: line;
@@ -3883,7 +3887,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
     [zoom >= 14] {
       text-name: "[name]";
       text-size: 9;
-      text-fill: black;
+      text-fill: @road-text-fill;
       text-spacing: 300;
       text-clip: false;
       text-placement: line;
@@ -3902,7 +3906,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
   [highway = 'construction'][construction = null][zoom >= 16] {
     text-name: "[name]";
     text-size: 9;
-    text-fill: black;
+    text-fill: @road-text-fill;
     text-spacing: 300;
     text-clip: false;
     text-placement: line;
@@ -3930,7 +3934,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
     [zoom >= 15] {
       text-name: "[name]";
       text-size: 8;
-      text-fill: black;
+      text-fill: @road-text-fill;
       text-spacing: 300;
       text-clip: false;
       text-placement: line;
@@ -3960,7 +3964,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
     [zoom >= 16] {
       text-name: "[name]";
       text-size: 9;
-      text-fill: black;
+      text-fill: @road-text-fill;
       text-spacing: 300;
       text-clip: false;
       text-placement: line;
@@ -3982,7 +3986,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
     [zoom >= 15] {
       text-name: "[name]";
       text-size: 8;
-      text-fill: black;
+      text-fill: @road-text-fill;
       text-spacing: 300;
       text-clip: false;
       text-placement: line;
@@ -4023,7 +4027,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
   [highway = 'construction'][construction = 'track'][zoom >= 16] {
     [zoom >= 15] {
       text-name: "[name]";
-      text-fill: #222;
+      text-fill: @road-text-fill;
       text-size: 8;
       text-halo-radius: @standard-halo-radius;
       text-halo-fill: @standard-halo-fill;
@@ -4057,7 +4061,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
   [highway = 'construction'][construction = 'steps'] {
     [zoom >= 16] {
       text-name: "[name]";
-      text-fill: #222;
+      text-fill: @road-text-fill;
       text-size: 9;
       text-halo-radius: @standard-halo-radius;
       text-halo-fill: @standard-halo-fill;
@@ -4202,7 +4206,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
   [railway = 'tram'] {
     [zoom >= 17] {
       text-name: "[name]";
-      text-fill: #666666;
+      text-fill: @road-text-fill;
       text-size: 10;
       text-dy: 6;
       text-spacing: 900;
@@ -4224,7 +4228,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
     [highspeed = 'yes'] {
       [zoom >= 11] {
         text-name: "[name]";
-        text-fill: #666666;
+        text-fill: @road-text-fill;
         text-size: 10;
         text-dy: 3;
         text-spacing: 300;
@@ -4253,7 +4257,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
     [highspeed != 'yes'][usage = 'main'] {
       [zoom >= 14] {
         text-name: "[name]";
-        text-fill: #666666;
+        text-fill: @road-text-fill;
         text-size: 10;
         text-dy: 6;
         text-spacing: 300;
@@ -4285,7 +4289,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
   [railway = 'construction'] {
     [zoom >= 17] {
       text-name: "[name]";
-      text-fill: #666666;
+      text-fill: @road-text-fill;
       text-size: 10;
       text-dy: 6;
       text-spacing: 900;

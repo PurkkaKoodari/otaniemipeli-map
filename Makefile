@@ -1,14 +1,21 @@
-default: otaniemipeli.png
+PPI=100
 
-both: otaniemipeli.png otaniemipeli.svg
+default: tourdeterde.png
 
-otaniemipeli.svg: compiled.xml
-	nik4 --ppi 200 --bbox 24.80764 60.18131 24.84412 60.19428 -z 17 compiled.xml otaniemipeli.svg
-	ls -lh otaniemipeli.svg
+both: tourdeterde.png tourdeterde.svg
 
-otaniemipeli.png: compiled.xml
-	nik4 --ppi 200 --bbox 24.80764 60.18131 24.84412 60.19428 -z 17 compiled.xml otaniemipeli.png
-	identify otaniemipeli.png
+# remember to also fix bbox in water areas in project.mml (seach for ST_Intersection)
+
+tourdeterde.svg: compiled.xml
+	nik4 --ppi $(PPI) --bbox 24.909611 60.155475 24.978447 60.181733 -z 17 compiled.xml tourdeterde.svg
+	ls -lh tourdeterde.svg
+
+tourdeterde.png: compiled.xml
+	nik4 --ppi $(PPI) --bbox 24.909611 60.155475 24.978447 60.181733 -z 17 compiled.xml tourdeterde.png
+	identify tourdeterde.png
 
 compiled.xml: $(wildcard style/* *.mml *.yml)
 	npx carto project.mml -f compiled.xml
+
+psql:
+	PGPASSWORD=postgis psql --host=localhost --port=5433 --username=gis
