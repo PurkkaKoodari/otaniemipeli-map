@@ -53,6 +53,10 @@ Map {
   font-directory: url('fonts');
 }
 
+* {
+  text-fill: white;
+}
+
 /*
 A regular style.
 */

@@ -241,17 +241,17 @@
 @secondary-casing-width-z13:      0.35;
 @major-casing-width-z13:          0.5;
 
-@casing-width-z14:                0.55;
-@secondary-casing-width-z14:      0.35;
-@major-casing-width-z14:          0.6;
+@casing-width-z14:                0;
+@secondary-casing-width-z14:      0;
+@major-casing-width-z14:          0;
 
-@casing-width-z15:                0.6;
-@secondary-casing-width-z15:      0.7;
-@major-casing-width-z15:          0.7;
+@casing-width-z15:                0;
+@secondary-casing-width-z15:      0;
+@major-casing-width-z15:          0;
 
-@casing-width-z16:                0.6;
-@secondary-casing-width-z16:      0.7;
-@major-casing-width-z16:          0.7;
+@casing-width-z16:                0;
+@secondary-casing-width-z16:      0;
+@major-casing-width-z16:          0;
 
 @casing-width-z17:                0.8;
 @secondary-casing-width-z17:      1;
@@ -1105,7 +1105,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
     [zoom = 9][feature = 'highway_secondary'] {
       line-color: @halo-color-for-minor-road;
       line-width: 2.2;
-      line-opacity: 0.4;
+      line-opacity: 0; // 0.4;
       line-join: round;
       //Missing line-cap: round; is intentional. It would cause rendering glow multiple times in some places - what as result of partial transparency would cause differences in rendering
       //Also, bridges - including bridge casings - are rendered on top of roads. Enabling line-cap: round would result in glow from bridges rendered on top of road around bridges.
@@ -1114,7 +1114,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
     [zoom = 11][feature = 'highway_secondary'] {
       line-color: @halo-color-for-minor-road;
       line-width: 2.7;
-      line-opacity: 0.4;
+      line-opacity: 0; // 0.4;
       line-join: round;
       //Missing line-cap: round; is intentional. It would cause rendering glow multiple times in some places - what as result of partial transparency would cause differences in rendering
       //Also, bridges - including bridge casings - are rendered on top of roads. Enabling line-cap: round would result in glow from bridges rendered on top of road around bridges.
@@ -1124,7 +1124,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
     [zoom = 12][feature = 'highway_unclassified'] {
       line-color: @halo-color-for-minor-road;
       line-width: 2.2;
-      line-opacity: 0.3;
+      line-opacity: 0; // 0.3;
       line-join: round;
       //Missing line-cap: round; is intentional. It would cause rendering glow multiple times in some places - what as result of partial transparency would cause differences in rendering
       //Also, bridges - including bridge casings are rendered on top of roads. Enabling line-cap: round would result in glow from bridges rendered on top of road around bridges.
@@ -1159,7 +1159,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
         [zoom >= 11] { line-width: @primary-width-z11 + 2 * @lowzoom-halo-width; }
       }
       line-color: @lowzoom-halo-color;
-      line-opacity: .4;
+      line-opacity: 0; // .4;
     }
   }
 
@@ -1195,7 +1195,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
         line-width: 2;
         b/line-width: 2;
         // b/line-dasharray: 4,2;
-        b/line-color: white;
+        b/line-color: @all-roads-fill; // white;
         [zoom >= 13] {
           line-width: 4;
           b/line-width: 3.5;
@@ -1224,7 +1224,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
       [construction = 'residential'][zoom >= 14],
       [construction = 'unclassified'][zoom >= 14] {
         line-color: @minor-construction;
-        b/line-color: white;
+        b/line-color: @all-roads-fill; // white;
         line-width: @residential-width-z14;
         b/line-width: @residential-width-z14 - 2 * @casing-width-z13;
         // b/line-dasharray: 6,4;
@@ -1287,7 +1287,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
         [zoom >= 15][service = 'INT-normal'],
         [zoom >= 17][service = 'INT-minor'] {
           line-color: @minor-construction;
-          b/line-color: white;
+          b/line-color: @all-roads-fill; // white;
           // b/line-dasharray: 6,4;
           [service = 'INT-normal'] {
             line-width: @service-width-z14;
@@ -1349,9 +1349,9 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
       [construction = 'path'][zoom >= 15],
       [construction = 'track'][zoom >= 15],
       [construction = 'steps'][zoom >= 15] {
-        line-color: white;
+        line-color: @all-roads-fill; // white;
         line-width: 3;
-        line-opacity: 0.4;
+        line-opacity: 0; // 0.4;
         b/line-width: 1.2;
         b/line-color: @minor-construction;
         // b/line-dasharray: 2,6;
@@ -2261,7 +2261,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
           background/line-cap: round;
           background/line-join: round;
           background/line-width: @steps-width-z15 + 2 * @paths-background-width;
-          background/line-opacity: 0.4;
+          background/line-opacity: 0; // 0.4;
         }
         line/line-color: @steps-fill;
         [int_access = 'no'] { line/line-color: @steps-fill-noaccess; }
@@ -2279,7 +2279,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
           background/line-cap: round;
           background/line-join: round;
           background/line-width: @bridleway-width-z15 + 2 * @paths-background-width;
-          background/line-opacity: 0.4;
+          background/line-opacity: 0; // 0.4;
         }
         line/line-color: @bridleway-fill;
         [int_access = 'no'] { line/line-color: @bridleway-fill-noaccess; }
@@ -2302,7 +2302,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
           background/line-cap: round;
           background/line-join: round;
           background/line-width: @footway-width-z15 + 2 * @paths-background-width;
-          background/line-opacity: 0.4;
+          background/line-opacity: 0; // 0.4;
           [zoom >= 16] {
             background/line-width: @footway-width-z16 + 2 * @paths-background-width;
           }
@@ -2382,7 +2382,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
           background/line-cap: round;
           background/line-join: round;
           background/line-width: @cycleway-width-z15 + 2 * @paths-background-width;
-          background/line-opacity: 0.4;
+          background/line-opacity: 0; // 0.4;
           [zoom >= 16] {
             background/line-width: @cycleway-width-z16 + 2 * @paths-background-width;
           }
@@ -2459,7 +2459,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
       [zoom >= 15] {
         /* The white casing that you mainly see against forests and other dark features */
         #roads-fill[zoom >= 15] {
-          background/line-opacity: 0.4;
+          background/line-opacity: 0; // 0.4;
           background/line-color: @track-casing;
           background/line-join: round;
           background/line-cap: round;
@@ -2479,7 +2479,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
         // line/line-dasharray: 5,4,2,4;
         line/line-cap: round;
         line/line-join: round;
-        line/line-opacity: 0.8;
+        line/line-opacity: 1; // 0.8;
         line/line-clip:false;
 
         line/line-width: @track-width-z13;
@@ -2538,16 +2538,16 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
       [zoom >= 12] {
         #roads-fill, #bridges {
           dark/line-join: round;
-          light/line-color: white;
+          light/line-color: #707070;
           light/line-join: round;
           [feature = 'railway_rail'] {
             dark/line-color: #707070;
-            dark/line-width: 2;
+            dark/line-width: 0.75;
             light/line-width: 0.75;
-            light/line-dasharray: 8,8;
+            // light/line-dasharray: 8,8;
             [zoom >= 13] {
-              dark/line-width: 3;
-              light/line-width: 1;
+              dark/line-width: 0.75;
+              light/line-width: 0.75;
             }
             [zoom >= 15][preserved != 'yes'] {
               light/line-dasharray: 0,8,8,1;
@@ -3210,7 +3210,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
 #highway-area-casing {
   [feature = 'highway_service'] {
     [zoom >= 14] {
-      line-color: #999;
+      line-color: @all-roads-fill;
       line-width: 1;
     }
   }
@@ -3218,7 +3218,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
   [feature = 'highway_footway'],
   [feature = 'highway_pedestrian'] {
     [zoom >= 15] {
-      line-color: grey;
+      line-color: @all-roads-fill;
       line-width: 1;
     }
   }
@@ -3226,7 +3226,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
   [feature = 'highway_platform'],
   [feature = 'railway_platform'] {
     [zoom >= 16] {
-      line-color: grey;
+      line-color: @all-roads-fill;
       line-width: 2;
       line-cap: round;
       line-join: round;
@@ -3627,7 +3627,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
   }
 }
 
-#roads-text-ref-low-zoom[zoom < 13] {
+/*#roads-text-ref-low-zoom[zoom < 13] {
   [highway = 'motorway'][zoom >= 10],
   [highway = 'trunk'][zoom >= 11],
   [highway = 'primary'][zoom >= 11],
@@ -3662,10 +3662,10 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
       shield-file: url("symbols/shields/secondary_[width]x[height].svg");
     }
   }
-}
+}*/
 
 #roads-text-ref {
-  [highway = 'motorway'],
+  /*[highway = 'motorway'],
   [highway = 'trunk'],
   [highway = 'primary'],
   [highway = 'secondary'],
@@ -3747,7 +3747,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
         }
       }
     }
-  }
+  }*/
   [highway = 'runway'],
   [highway = 'taxiway'] {
     [zoom >= 15] {

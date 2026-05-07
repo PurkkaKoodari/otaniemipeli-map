@@ -744,6 +744,7 @@ Layer:
                 AND (highway NOT IN ('footway', 'steps') OR highway IS NULL OR tags->'indoor' NOT IN ('yes') OR (tags->'indoor') IS NULL)
                 AND (tags->'footway' IS NULL OR tags->'footway' NOT IN ('sidewalk'))
                 AND highway NOT IN ('steps')
+                AND (tags->'service' IS NULL OR tags->'service' NOT IN ('driveway'))
                 AND highway IS NOT NULL -- end of road select
             UNION ALL
             SELECT
@@ -1933,11 +1934,14 @@ Layer:
             ST_PointOnSurface(way) AS way,
             way_area/NULLIF(POW(!scale_denominator!*0.001*0.28,2),0) AS way_pixels,
             highway,
-            name
+            UPPER(name) AS name
           FROM planet_osm_polygon
           WHERE ST_PointOnSurface(way) && !bbox!
             AND name IS NOT NULL
-            AND (highway IN ('pedestrian', 'footway', 'service', 'living_street', 'platform')
+            AND ((
+              highway IN ('service', 'living_street', 'platform') -- 'pedestrian', 'footway', 
+              AND (tunnel NOT IN ('yes', 'building_passage') OR tunnel IS NULL)
+              )
               OR (railway IN ('platform')
                   AND (tags->'location' NOT IN ('underground') OR (tags->'location') IS NULL)
                   AND (tunnel NOT IN ('yes', 'building_passage') OR tunnel IS NULL)
@@ -1960,15 +1964,18 @@ Layer:
             CASE WHEN substr(highway, length(highway)-4, 5) = '_link' THEN substr(highway, 0, length(highway)-4) ELSE highway END,
             CASE WHEN (tunnel = 'yes' OR tunnel = 'building_passage' OR covered = 'yes') THEN 'yes' ELSE 'no' END AS tunnel,
             construction,
-            name,
+            UPPER(name) AS name,
             CASE
               WHEN TRUE THEN NULL
               WHEN oneway IN ('yes', '-1') THEN oneway
               WHEN junction IN ('roundabout') AND (oneway IS NULL OR NOT oneway IN ('no', 'reversible')) THEN 'yes'
             END AS oneway
           FROM planet_osm_line l
-          WHERE highway IN ('motorway', 'motorway_link', 'trunk', 'trunk_link', 'primary', 'primary_link', 'secondary', 'secondary_link', 'tertiary',
-                            'tertiary_link', 'residential', 'unclassified', 'road', 'service', 'raceway', 'living_street', 'construction') -- , 'pedestrian'
+          WHERE (
+            highway IN ('motorway', 'motorway_link', 'trunk', 'trunk_link', 'primary', 'primary_link', 'secondary', 'secondary_link', 'tertiary',
+                            'tertiary_link', 'residential', 'unclassified', 'road', 'service', 'raceway', 'living_street') -- , 'construction', 'pedestrian'
+            AND (tunnel NOT IN ('yes', 'building_passage') OR tunnel IS NULL)
+            )
             AND (name IS NOT NULL
               OR oneway IN ('yes', '-1')
               OR junction IN ('roundabout'))

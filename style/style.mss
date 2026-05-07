@@ -2,7 +2,7 @@ Map {
   background-color: @land-color;
 }
 
-@water-color: #042d62; // #aad3df;
+@water-color: #358dfe; // #042d62; // #aad3df;
 @land-color: #78b654; // #f2efe9;
 
 @standard-halo-radius: 1;

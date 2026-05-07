@@ -1,10 +1,10 @@
 // --- Parks, woods, other green things ---
 
-@grass: #1a4114; // #cdebb0;        // Lch(90,32,128) also grassland, meadow, village_green, garden, allotments
-@scrub: #c8d7ab;        // Lch(84,24,122)
-@forest: #1a4114; // #add19e;       // Lch(80,30,135)
+@grass: #1a5c14; // #cdebb0;        // Lch(90,32,128) also grassland, meadow, village_green, garden, allotments
+@scrub: #1a5c14; // #c8d7ab;        // Lch(84,24,122)
+@forest: #1a5c14; // #add19e;       // Lch(80,30,135)
 @forest-text: #46673b;  // Lch(40,30,135)
-@park: #2d5e25; // #c8facc;         // Lch(94,30,145)
+@park: #1a5c14; // #c8facc;         // Lch(94,30,145)
 @allotments: #c9e1bf;   // Lch(87,20,135)
 @orchard: #aedfa3; // also vineyard, plant_nursery
 @hedge: @forest;       // Lch(80,30,135)
@@ -13,11 +13,11 @@
 
 @built-up-lowzoom: #d0d0d0;
 @built-up-z12: #dddddd;
-@residential: @grass; // #e0dfdf;      // Lch(89,0,0)
+@residential: #e4a61b; // #e0dfdf;      // Lch(89,0,0)
 @residential-line: #b9b9b9; // Lch(75,0,0)
 @retail: @grass; // #ffd6d1;           // Lch(89,16,30)
 @retail-line: #d99c95;      // Lch(70,25,30)
-@commercial: @grass; // #f2dad9;       // Lch(89,8.5,25)
+@commercial: #e4a61b; // #f2dad9;       // Lch(89,8.5,25)
 @commercial-line: #d1b2b0;  // Lch(75,12,25)
 @industrial: @grass; // #ebdbe8;       // Lch(89,9,330) (Also used for railway, wastewater_plant)
 @industrial-line: #c6b3c3;  // Lch(75,11,330) (Also used for railway-line, wastewater_plant-line)
@@ -41,7 +41,7 @@
 
 @bare_ground: @park; // #eee5dc;
 @campsite: #def6c0; // also caravan_site, picnic_site
-@cemetery: #1e381f; // also grave_yard
+@cemetery: @forest; // #1e381f; // also grave_yard
 @construction: @park; // #c7c7b4; // also brownfield
 @heath: #d6d99f;
 @mud: rgba(203,177,154,0.3); // produces #e6dcd1 over @land
@@ -55,7 +55,7 @@
 @tourism: #660033;
 @quarry: #c5c3c3;
 @military: #f55;
-@beach: #fff1ba;
+@beach: lighten(#78b654, 10%); // #fff1ba;
 @wastewater_plant: @industrial;
 @wastewater_plant-line: @industrial-line;
 @water_works: @industrial;
